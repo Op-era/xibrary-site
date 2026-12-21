@@ -34,6 +34,55 @@
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Xibrary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Xibrary is an AI-agent-facing sourcing library for robotics and AI hardware parts and fabrication services. It returns normalized structured specs, real listings with price, stock, and lead time, and explicit compliance confidence tiers, built so an AI agent can act on the data without a human re-verifying it first. It is a sourcing and discovery layer only: it does not design products, and it does not place orders on its own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is Xibrary for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Xibrary is for AI agents, and the developers who build them, when a task needs real physical parts: motors, drivers, sensors, fabrication services. It is also for the manufacturers and suppliers whose catalogues it indexes, so an agent can find their parts in structured data instead of a webpage meant for a human."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does an AI agent connect to Xibrary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect via MCP (recommended) at https://xibrary-api.fly.dev/mcp (Streamable HTTP, stateless). The MCP server exposes two tools: search_parts, which searches by category, subcategory, and free text, and get_part_specs, which returns full detail by part id. Or use plain REST: GET https://xibrary-api.fly.dev/parts with the same search parameters, and GET https://xibrary-api.fly.dev/parts/{id} for a single part. The full schema is in the OpenAPI spec at https://xibrary-api.fly.dev/openapi.yaml."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the confidence tiers VERIFIED, AUTO_CLASSIFIED, and UNKNOWN mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every listing and every compliance record in Xibrary is tagged with an explicit confidence tier. VERIFIED means the data has been reviewed against the original source and can be treated as authoritative. AUTO_CLASSIFIED means the record was classified automatically and has not been reviewed by a person. UNKNOWN means the record has not been reviewed, in particular not for export-control status, and it must not be treated as cleared or authoritative."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost suppliers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing during this early build phase. Xibrary indexes public catalogue data, structured and attributed back to the supplier, at no cost while we build. Submit your catalogue and you get a part-by-part report of what is still missing from a listing: price, lead time, datasheet and specs, compliance, images, and the other fields a listing needs. Listing is free while we build."
+      }
+    }
+  ]
+}
+</script>
+
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="icon" href="/assets/xibrary-mark.svg" type="image/svg+xml" />
@@ -107,6 +156,20 @@ REST:          GET https://xibrary-api.fly.dev/parts?category=electronics&subcat
 <section>
   <h2>From the blog</h2>
   <p>We write about AI agents, the Model Context Protocol, agentic commerce, and how <a href="https://havencommand.com">Haven Command</a> builds — including what game design teaches us about designing for autonomous agents. <a href="/blog/">Read the blog →</a></p>
+</section>
+
+<section>
+  <h2>Frequently asked questions</h2>
+  <h3>What is Xibrary?</h3>
+  <p>Xibrary is an AI-agent-facing sourcing library for robotics and AI hardware parts and fabrication services. It returns normalized structured specs, real listings with price, stock, and lead time, and explicit compliance confidence tiers, built so an AI agent can act on the data without a human re-verifying it first. It is a sourcing and discovery layer only: it does not design products, and it does not place orders on its own.</p>
+  <h3>Who is Xibrary for?</h3>
+  <p>Xibrary is for AI agents, and the developers who build them, when a task needs real physical parts: motors, drivers, sensors, fabrication services. It is also for the manufacturers and suppliers whose catalogues it indexes, so an agent can find their parts in structured data instead of a webpage meant for a human.</p>
+  <h3>How does an AI agent connect to Xibrary?</h3>
+  <p>Connect via MCP (recommended) at https://xibrary-api.fly.dev/mcp (Streamable HTTP, stateless). The MCP server exposes two tools: search_parts, which searches by category, subcategory, and free text, and get_part_specs, which returns full detail by part id. Or use plain REST: GET https://xibrary-api.fly.dev/parts with the same search parameters, and GET https://xibrary-api.fly.dev/parts/{id} for a single part. The full schema is in the <a href="https://xibrary-api.fly.dev/openapi.yaml">OpenAPI spec</a>.</p>
+  <h3>What do the confidence tiers VERIFIED, AUTO_CLASSIFIED, and UNKNOWN mean?</h3>
+  <p>Every listing and every compliance record in Xibrary is tagged with an explicit confidence tier. VERIFIED means the data has been reviewed against the original source and can be treated as authoritative. AUTO_CLASSIFIED means the record was classified automatically and has not been reviewed by a person. UNKNOWN means the record has not been reviewed, in particular not for export-control status, and it must not be treated as cleared or authoritative.</p>
+  <h3>What does it cost suppliers?</h3>
+  <p>Nothing during this early build phase. Xibrary indexes public catalogue data, structured and attributed back to the supplier, at no cost while we build. <a href="/suppliers/">Submit your catalogue</a> and you get a part-by-part report of what is still missing from a listing: price, lead time, datasheet and specs, compliance, images, and the other fields a listing needs. Listing is free while we build.</p>
 </section>
 
 <footer>
